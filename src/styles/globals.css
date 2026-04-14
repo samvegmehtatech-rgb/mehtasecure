@@ -1,0 +1,195 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=JetBrains+Mono:wght@400;700&family=Sora:wght@400;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --navy: #0B1F3A;
+  --navy-light: #132D52;
+  --gold: #E8A020;
+  --gold-light: #F5C054;
+  --teal: #0F8B6C;
+  --crimson: #C0392B;
+  --off-white: #F8F6F2;
+  --mid-gray: #8B8E98;
+  --page-bg: #F8F6F2;
+  --card-bg: #ffffff;
+  --text-primary: #0B1F3A;
+  --border-color: #e5e7eb;
+}
+
+.dark {
+  --page-bg: #0D1117;
+  --card-bg: #161B22;
+  --text-primary: #E6EDF3;
+  --off-white: #1A2332;
+  --border-color: #30363d;
+  --mid-gray: #8B949E;
+}
+
+.dark body {
+  background-color: #0D1117;
+  color: #E6EDF3;
+}
+
+/* Backgrounds */
+.dark .bg-off-white { background-color: #0D1117 !important; }
+.dark .bg-white     { background-color: #161B22 !important; }
+.dark .bg-gray-50   { background-color: #1A2332 !important; }
+.dark .bg-gray-100  { background-color: #21262d !important; }
+
+/* Borders */
+.dark .border-gray-100 { border-color: #30363d !important; }
+.dark .border-gray-200 { border-color: #30363d !important; }
+.dark .border-gray-300 { border-color: #3d444d !important; }
+
+/* Typography */
+.dark .text-navy     { color: #E6EDF3 !important; }
+.dark .text-mid-gray { color: #8B949E !important; }
+.dark .text-gray-500 { color: #6e7681 !important; }
+.dark .text-gray-600 { color: #8B949E !important; }
+.dark .text-gray-700 { color: #adbac7 !important; }
+.dark .text-amber-800 { color: #f0c27f !important; }
+.dark .text-amber-700 { color: #d4a853 !important; }
+
+/* Form inputs – critical for readability */
+.dark input:not([type="checkbox"]):not([type="radio"]),
+.dark select,
+.dark textarea {
+  background-color: #1A2332 !important;
+  color: #E6EDF3 !important;
+  border-color: #3d444d !important;
+}
+.dark input::placeholder,
+.dark textarea::placeholder {
+  color: #6e7681 !important;
+}
+.dark input:focus,
+.dark select:focus,
+.dark textarea:focus {
+  border-color: #E8A020 !important;
+}
+
+/* Cards & surfaces */
+.dark .shadow-sm  { box-shadow: 0 1px 3px rgba(0,0,0,0.4) !important; }
+.dark .shadow-xl  { box-shadow: 0 20px 40px rgba(0,0,0,0.5) !important; }
+.dark .shadow-2xl { box-shadow: 0 24px 48px rgba(0,0,0,0.6) !important; }
+
+/* Subtle navy tints */
+.dark .bg-navy\/5  { background-color: rgba(255,255,255,0.04) !important; }
+.dark .bg-navy\/10 { background-color: rgba(255,255,255,0.06) !important; }
+
+/* Amber/warning boxes */
+.dark .bg-amber-50 { background-color: #1A1500 !important; }
+.dark .border-amber-400 { border-color: #927000 !important; }
+
+/* Red/error boxes */
+.dark .bg-red-50   { background-color: #1a0a0a !important; }
+.dark .border-red-100 { border-color: #4d1515 !important; }
+
+/* Teal boxes */
+.dark .bg-teal\/5  { background-color: rgba(15,139,108,0.1) !important; }
+.dark .bg-teal\/10 { background-color: rgba(15,139,108,0.15) !important; }
+.dark .border-teal\/20 { border-color: rgba(15,139,108,0.3) !important; }
+.dark .border-teal\/30 { border-color: rgba(15,139,108,0.35) !important; }
+
+/* Gold tints */
+.dark .bg-gold\/5  { background-color: rgba(232,160,32,0.08) !important; }
+.dark .bg-gold\/10 { background-color: rgba(232,160,32,0.12) !important; }
+.dark .bg-gold\/20 { background-color: rgba(232,160,32,0.18) !important; }
+
+/* Crimson tints */
+.dark .bg-crimson\/5  { background-color: rgba(192,57,43,0.1) !important; }
+.dark .bg-crimson\/10 { background-color: rgba(192,57,43,0.15) !important; }
+.dark .bg-crimson\/20 { background-color: rgba(192,57,43,0.2) !important; }
+
+/* Table rows */
+.dark tr:hover td { background-color: rgba(255,255,255,0.03) !important; }
+.dark thead tr    { background-color: #1A2332 !important; }
+
+/* Hover bg states */
+.dark .hover\:bg-gray-50:hover  { background-color: #1A2332 !important; }
+.dark .hover\:bg-white:hover    { background-color: #1e2738 !important; }
+.dark .hover\:bg-navy\/5:hover  { background-color: rgba(255,255,255,0.04) !important; }
+
+body {
+  font-family: 'Sora', sans-serif;
+  background-color: var(--off-white);
+  color: var(--navy);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6, .font-serif {
+  font-family: 'DM Serif Display', serif;
+}
+
+.mono {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+@layer components {
+  .btn-hover {
+    @apply transition-all duration-300 transform active:scale-95;
+  }
+  
+  .glassmorphism {
+    @apply bg-white/10 backdrop-blur-xl border border-white/20 shadow-2xl;
+  }
+  
+  .glass-card {
+    @apply bg-white/70 backdrop-blur-lg border border-white max-w-sm rounded-3xl shadow-[0_8px_30px_rgb(0,0,0,0.12)];
+  }
+
+  .glow-border {
+    @apply relative overflow-hidden;
+  }
+  
+  .glow-border::before {
+    content: '';
+    @apply absolute inset-0 rounded-[inherit] border-2 border-transparent transition-colors duration-500 pointer-events-none;
+    mask-image: linear-gradient(#fff 0 0), linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+  }
+  
+  .glow-border:hover::before {
+    @apply border-gold shadow-[0_0_15px_rgba(232,160,32,0.5)];
+  }
+}
+
+/* Dynamic Gradient Orbs */
+.gradient-orb {
+  position: absolute;
+  filter: blur(80px);
+  z-index: 0;
+  border-radius: 50%;
+  animation: floatOrb 15s infinite ease-in-out alternate;
+}
+
+@keyframes floatOrb {
+  0% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(30px, -50px) scale(1.1); }
+  66% { transform: translate(-20px, 20px) scale(0.9); }
+  100% { transform: translate(0, 0) scale(1); }
+}
+
+/* Radar Scan animation */
+@keyframes radarScan {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+.radar-sweep {
+  background: conic-gradient(from 0deg, transparent 70%, rgba(232, 160, 32, 0.4) 100%);
+  border-radius: 50%;
+  animation: radarScan 2s linear infinite;
+}
+
+/* Hide scrollbar for clean look */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
